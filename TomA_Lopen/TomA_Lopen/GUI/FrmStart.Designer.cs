@@ -42,6 +42,7 @@
             this.btnInschrijven.TabIndex = 0;
             this.btnInschrijven.Text = "Inschrijven";
             this.btnInschrijven.UseVisualStyleBackColor = true;
+            this.btnInschrijven.Click += new System.EventHandler(this.btnInschrijven_Click);
             // 
             // btnBewerken
             // 
@@ -51,6 +52,7 @@
             this.btnBewerken.TabIndex = 1;
             this.btnBewerken.Text = "Bewerken";
             this.btnBewerken.UseVisualStyleBackColor = true;
+            this.btnBewerken.Click += new System.EventHandler(this.btnBewerken_Click);
             // 
             // btnOpzoeken
             // 
@@ -60,6 +62,7 @@
             this.btnOpzoeken.TabIndex = 2;
             this.btnOpzoeken.Text = "Opzoeken";
             this.btnOpzoeken.UseVisualStyleBackColor = true;
+            this.btnOpzoeken.Click += new System.EventHandler(this.btnOpzoeken_Click);
             // 
             // btnAfsluiten
             // 
@@ -82,7 +85,7 @@
             this.Controls.Add(this.btnBewerken);
             this.Controls.Add(this.btnInschrijven);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.Margin = new System.Windows.Forms.Padding(6);
             this.Name = "FrmStart";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Startmenu: ";

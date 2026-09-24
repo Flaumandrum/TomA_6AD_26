@@ -59,6 +59,7 @@
             this.cmbKiesDeelnemer.Name = "cmbKiesDeelnemer";
             this.cmbKiesDeelnemer.Size = new System.Drawing.Size(197, 32);
             this.cmbKiesDeelnemer.TabIndex = 1;
+            this.cmbKiesDeelnemer.SelectedIndexChanged += new System.EventHandler(this.cmbKiesDeelnemer_SelectedIndexChanged);
             // 
             // btnAnnuleren
             // 
@@ -78,6 +79,7 @@
             this.btnAanpassen.TabIndex = 12;
             this.btnAanpassen.Text = "Aanpassen";
             this.btnAanpassen.UseVisualStyleBackColor = true;
+            this.btnAanpassen.Click += new System.EventHandler(this.btnAanpassen_Click);
             // 
             // grbBetaald
             // 
@@ -157,6 +159,7 @@
             this.btnVerwijderen.TabIndex = 14;
             this.btnVerwijderen.Text = "Verwijderen";
             this.btnVerwijderen.UseVisualStyleBackColor = true;
+            this.btnVerwijderen.Click += new System.EventHandler(this.btnVerwijderen_Click);
             // 
             // FrmBewerken
             // 
@@ -179,6 +182,7 @@
             this.Name = "FrmBewerken";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Bewerken van deelnemer: ";
+            this.Load += new System.EventHandler(this.FrmBewerken_Load);
             this.grbBetaald.ResumeLayout(false);
             this.grbBetaald.PerformLayout();
             this.ResumeLayout(false);

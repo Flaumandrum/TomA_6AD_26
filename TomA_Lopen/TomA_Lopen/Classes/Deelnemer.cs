@@ -14,9 +14,9 @@ namespace TomA_Lopen
         // Project Lopen
 
         // Velden + Properties 
-        String _naam { get; set; } = "";
-        int _afstand { get; set; } = 0;
-        bool _betaald { get; set; } = false;
+        public String _naam { get; set; } = "";
+        public int _afstand { get; set; } = 0;
+        public bool _betaald { get; set; } = false;
 
 
 
@@ -26,14 +26,14 @@ namespace TomA_Lopen
         {
             String antwoord = "";
 
-            antwoord = $"Deelnemer: {_naam}, loopt {_afstand}km, ";
+            antwoord = $"Deelnemer: {_naam}, loopt {_afstand} km, ";
             if(_betaald)
             {
-                antwoord += $"en heeft betaald";
+                antwoord += $"en heeft betaald {Environment.NewLine}";
             }
             else
             {
-                antwoord += $"en heeft NIET betaald";
+                antwoord += $"en heeft NIET betaald {Environment.NewLine}";
             }
 
             return antwoord;

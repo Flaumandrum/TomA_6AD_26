@@ -45,6 +45,7 @@
             this.btn1Deelnemer.TabIndex = 17;
             this.btn1Deelnemer.Text = "1 deelnemer";
             this.btn1Deelnemer.UseVisualStyleBackColor = true;
+            this.btn1Deelnemer.Click += new System.EventHandler(this.btn1Deelnemer_Click);
             // 
             // btnAnnuleren
             // 
@@ -64,6 +65,7 @@
             this.btnAlleDeelnemers.TabIndex = 15;
             this.btnAlleDeelnemers.Text = "Alle deelnemers";
             this.btnAlleDeelnemers.UseVisualStyleBackColor = true;
+            this.btnAlleDeelnemers.Click += new System.EventHandler(this.btnAlleDeelnemers_Click);
             // 
             // cmbKiesDeelnemer
             // 
@@ -72,6 +74,7 @@
             this.cmbKiesDeelnemer.Name = "cmbKiesDeelnemer";
             this.cmbKiesDeelnemer.Size = new System.Drawing.Size(326, 32);
             this.cmbKiesDeelnemer.TabIndex = 19;
+            this.cmbKiesDeelnemer.SelectedIndexChanged += new System.EventHandler(this.cmbKiesDeelnemer_SelectedIndexChanged);
             // 
             // lblKiesDeelnemer
             // 
@@ -119,6 +122,7 @@
             this.Name = "FrmOpzoeken";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Opzoeken van deelnemers:";
+            this.Load += new System.EventHandler(this.FrmOpzoeken_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

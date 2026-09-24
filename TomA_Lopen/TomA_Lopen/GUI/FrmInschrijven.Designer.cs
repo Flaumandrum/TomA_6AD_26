@@ -33,8 +33,8 @@
             this.txtNaam = new System.Windows.Forms.TextBox();
             this.cmbAfstand = new System.Windows.Forms.ComboBox();
             this.grbBetaald = new System.Windows.Forms.GroupBox();
-            this.rbBetaald = new System.Windows.Forms.RadioButton();
             this.rbNietBetaald = new System.Windows.Forms.RadioButton();
+            this.rbBetaald = new System.Windows.Forms.RadioButton();
             this.btnInschrijven = new System.Windows.Forms.Button();
             this.btnAnnuleren = new System.Windows.Forms.Button();
             this.grbBetaald.SuspendLayout();
@@ -88,17 +88,6 @@
             this.grbBetaald.TabStop = false;
             this.grbBetaald.Text = "Heeft de persoon betaald?";
             // 
-            // rbBetaald
-            // 
-            this.rbBetaald.AutoSize = true;
-            this.rbBetaald.Location = new System.Drawing.Point(27, 28);
-            this.rbBetaald.Name = "rbBetaald";
-            this.rbBetaald.Size = new System.Drawing.Size(47, 28);
-            this.rbBetaald.TabIndex = 0;
-            this.rbBetaald.TabStop = true;
-            this.rbBetaald.Text = "Ja";
-            this.rbBetaald.UseVisualStyleBackColor = true;
-            // 
             // rbNietBetaald
             // 
             this.rbNietBetaald.AutoSize = true;
@@ -110,6 +99,17 @@
             this.rbNietBetaald.Text = "Nee";
             this.rbNietBetaald.UseVisualStyleBackColor = true;
             // 
+            // rbBetaald
+            // 
+            this.rbBetaald.AutoSize = true;
+            this.rbBetaald.Location = new System.Drawing.Point(27, 28);
+            this.rbBetaald.Name = "rbBetaald";
+            this.rbBetaald.Size = new System.Drawing.Size(47, 28);
+            this.rbBetaald.TabIndex = 0;
+            this.rbBetaald.TabStop = true;
+            this.rbBetaald.Text = "Ja";
+            this.rbBetaald.UseVisualStyleBackColor = true;
+            // 
             // btnInschrijven
             // 
             this.btnInschrijven.Location = new System.Drawing.Point(16, 240);
@@ -118,6 +118,7 @@
             this.btnInschrijven.TabIndex = 5;
             this.btnInschrijven.Text = "Inschrijven";
             this.btnInschrijven.UseVisualStyleBackColor = true;
+            this.btnInschrijven.Click += new System.EventHandler(this.btnInschrijven_Click);
             // 
             // btnAnnuleren
             // 
@@ -143,10 +144,11 @@
             this.Controls.Add(this.lblAfstand);
             this.Controls.Add(this.lblNaam);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.Margin = new System.Windows.Forms.Padding(6);
             this.Name = "FrmInschrijven";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Inschrijven:";
+            this.Load += new System.EventHandler(this.FrmInschrijven_Load);
             this.grbBetaald.ResumeLayout(false);
             this.grbBetaald.PerformLayout();
             this.ResumeLayout(false);
