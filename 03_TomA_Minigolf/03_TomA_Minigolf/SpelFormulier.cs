@@ -18,7 +18,7 @@ namespace _03_TomA_Minigolf
         }
 
         // Velden 
-        
+        byte _actieveSpelerIndex = 0;
 
 
         private void Uiterlijk(String thema)
@@ -120,9 +120,9 @@ namespace _03_TomA_Minigolf
                 lblVoorn.Visible = true;
                 lblVoorn.Text = "";
                 // Haal de spelerlijst op
-                List<Speler> actieveSpeler = Program.StuurSpelersDoor();
+                List<String> actieveSpeler = Program.StuurSpelersDoor();
                 // Zet de naam van de eerste speler in het label
-                lblVoorn.Text = actieveSpeler[0].VolledigeNaam();
+                lblVoorn.Text = actieveSpeler[0];
                 // sla het id op van de actieve speler 
                 _actieveSpelerIndex = 0;
 
@@ -193,6 +193,7 @@ namespace _03_TomA_Minigolf
         private void btnVerw_Click(object sender, EventArgs e)
         {
             Uiterlijk("Verwijderen");
+            VulCmb();
 
         }
 
@@ -200,27 +201,197 @@ namespace _03_TomA_Minigolf
         {
             Uiterlijk("Startspel");
 
+            
+
         }
 
+        // Bij het drukken op de knop worden de spelers gewist en wordt er een leeg spelersveld getoond.
         private void btnNieuwSpel_Click(object sender, EventArgs e)
         {
-            
+            Program.ResetSpel();
 
+            txtToon.Text = Program.ToonGegevens();
         }
 
+        // Er staat 1 actieknop, deze krijgt een waarde afhankelijk van het uiterlijk van het spel
         private void btnActie_Click(object sender, EventArgs e)
         {
-            
+            // Kijk of de tekst van de knop Toevoegen is
+            if(btnActie.Text == "Toevoegen")
+            {
+                // kijk of alle gegevens zijn ingevuld
+                if(txtVoorn.Text != "" && txtFamN.Text != "")
+                {
+                    // zet de ontvangen gegevens naar variabelen 
+                    String vn = txtVoorn.Text;
+                    String fn = txtFamN.Text;
+
+                    // Stuur de gegevens door
+                    Program.ToevoegenSpeler(vn, fn);
+
+                    // Toon de gegevens
+                    txtToon.Text = Program.ToonGegevens();
+
+                    // reset de input velden 
+                    txtVoorn.Text = "";
+                    txtFamN.Text = "";
+
+                }
+                // Foutmelding
+                else
+                {
+                    MessageBox.Show("Niet alle gegevens zijn ingevuld", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            // Kijk of de tekst van de knop Aanpassen is 
+            else if (btnActie.Text == "Aanpassen")
+            {
+                // kijk of alle gegevens zijn ingevuld
+                if (cmbKies.SelectedIndex != -1 && txtVoorn.Text != "" && txtFamN.Text != "")
+                {
+                    // zet de ontvangen gegevens naar variabelen 
+                    int idx = cmbKies.SelectedIndex;
+                    String vn = txtVoorn.Text;
+                    String fn = txtFamN.Text;
+
+                    // Stuur de gegevens door
+                    Program.AanpassenSpeler(idx, vn, fn);
+
+                    // Toon de gegevens
+                    txtToon.Text = Program.ToonGegevens();
+
+                    // reset de input velden 
+                    cmbKies.Text = "";
+                    cmbKies.SelectedIndex = -1;
+                    VulCmb();
+                    txtVoorn.Text = "";
+                    txtFamN.Text = "";
+                }
+                // Foutmelding
+                else
+                {
+                    MessageBox.Show("Niet alle gegevens zijn ingevuld", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+
+            }
+            // Kijk of de tekst van de knop Verwijderen is
+            else if (btnActie.Text == "Verwijderen")
+            {
+                // kijk of alle gegevens zijn ingevuld
+                if (cmbKies.SelectedIndex != -1)
+                {
+                    // zet de ontvangen gegevens naar variabelen 
+                    int idx = cmbKies.SelectedIndex;
+
+                    // Stuur de gegevens door
+                    Program.Verwijderen(idx);
+
+                    // Toon de gegevens
+                    txtToon.Text = Program.ToonGegevens();
+
+                    // reset de input velden 
+                    cmbKies.Text = "";
+                    cmbKies.SelectedIndex = -1;
+                    VulCmb();
+                }
+                // Foutmelding
+                else
+                {
+                    MessageBox.Show("Niet alle gegevens zijn ingevuld", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            // Kijk of de tekst van de knop Voeg slagen toe is
+            else if (btnActie.Text == "Voeg slagen toe")
+            {
+                if(txtFamN.Text!= "")
+                {
+                    try
+                    {
+                        // steek de inputs in variabelen 
+                        SByte extraSlagen = SByte.Parse(txtFamN.Text);
+
+                        // stuur door
+                        Program.VoegSlagenToe(_actieveSpelerIndex, extraSlagen);
+
+                        //Toon gegevens
+                        txtToon.Text = Program.ToonGegevens();
+
+                        // reset
+                        txtFamN.Text = "";
+                    }
+                    catch 
+                    {
+                        MessageBox.Show("U gaf geen geldig getal in!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("U gaf geen slagen in om toe te voegen!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                }
+            }
         }
 
         
 
         private void btnVolgende_Click(object sender, EventArgs e)
         {
+            // ontvang de lijst uit de business
+            List<String> ontvLijst = Program.StuurSpelersDoor();
+
+            // Kijk of ik bij de laatste speler ben
+            if (_actieveSpelerIndex == ontvLijst.Count-1)
+            {
+                // indien wel, zet de index terug naar de eerste speler 
+                _actieveSpelerIndex = 0;
+            }
+            else
+            { 
+                // Indien niet, laat de indes 1 stijgen
+                _actieveSpelerIndex++;
+            }
+
+            // Zet de naam van de speler als tekst in het voornaamlabel
+            lblVoorn.Text = ontvLijst[_actieveSpelerIndex];
         }
 
         private void btnVorige_Click(object sender, EventArgs e)
         {
+            // ontvang de lijst uit de business
+            List<String> ontvLijst = Program.StuurSpelersDoor();
+
+            // Kijk of ik bij de laatste speler ben
+            if (_actieveSpelerIndex == 0)
+            {
+                // indien wel, zet de index terug naar de eerste speler 
+                _actieveSpelerIndex = Convert.ToByte(ontvLijst.Count -1);
+            }
+            else
+            {
+                // Indien niet, laat de indes 1 stijgen
+                _actieveSpelerIndex--;
+            }
+
+            // Zet de naam van de speler als tekst in het voornaamlabel
+            lblVoorn.Text = ontvLijst[_actieveSpelerIndex];
+        }
+
+
+        private void VulCmb()
+        {
+            // ontvang de lijst uit de business
+            List<String> ontvLijst = Program.StuurSpelersDoor();
+
+            // combobox leegmaken 
+            cmbKies.Items.Clear();
+
+            // lijst met namen overlopen
+            foreach(string s in ontvLijst)
+            {
+                cmbKies.Items.Add(s);
+            }
+
         }
     }
 }
